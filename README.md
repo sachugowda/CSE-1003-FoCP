@@ -9,9 +9,43 @@ Course resources for B.Tech first-year students, IIIT Bhopal.
 🌐 **Course website:** <https://sachugowda.github.io/CSE-1003-FoCP/><br>
 Slides, practice, the course assistant and resources for every module in one place. Works best on phones.
 
-**Jump to:** [📘 Module 1: Fundamentals](#module-1) · [📗 Module 2: Control statements](#module-2) · [📙 Module 3: Functions and recursion](#module-3) · [📕 Module 4: Arrays and strings](#module-4) · [📚 Free courses](#free-courses)
+**Jump to:** [📘 Module 1: Fundamentals](#module-1) · [📗 Module 2: Control statements](#module-2) · [📙 Module 3: Functions and recursion](#module-3) · [📕 Module 4: Arrays and strings](#module-4) · [📓 Module 5: Pointers and structures](#module-5) · [📚 Free courses](#free-courses)
 
 ---
+
+<a id="module-5"></a>
+<details open>
+<summary><h2>📓 Module 5: Pointers, Dynamic Memory and Structures</h2></summary>
+
+### ⭐ Start here
+
+| Class | Topics | Slides | Code |
+|---|---|---|---|
+| **Class 1: Pointers, the room number** | Addresses, the `&` and `*` operators, pointers and NULL, pass by address, pointers and arrays, and the bug of returning a local address | [Open slides (PDF)](https://github.com/sachugowda/CSE-1003-FoCP/blob/main/Module-5/class1/FoCP%20Module%205%20%C2%B7%20Class%201%20%E2%80%94%20Pointers%20the%20room%20number.pdf) | [Code](https://github.com/sachugowda/CSE-1003-FoCP/tree/main/Module-5/class1/code) |
+| **Class 2: Memory on demand, structures and unions** | malloc, calloc, realloc and free, stack and heap, memory leak, dangling pointer and double free, structures, arrays of structures, unions | [Open slides (PDF)](https://github.com/sachugowda/CSE-1003-FoCP/blob/main/Module-5/class2/FoCP%20Module%205%20%C2%B7%20Class%202%20%E2%80%94%20Memory%20on%20demand%2C%20structures%20and%20unions.pdf) | [Code](https://github.com/sachugowda/CSE-1003-FoCP/tree/main/Module-5/class2/code) |
+
+**How to study:** go through each class's slides, then run its programs. Draw the rooms and room numbers on paper before you write the code, and predict the output before you run. Pointer bugs compile without errors, so always check for `NULL`, and free what you ask for.
+
+**Tip:** to watch variables, addresses and the heap step by step, paste a program into [Python Tutor for C](https://pythontutor.com/c.html).
+
+### ✍️ Exam-style questions
+
+1. Declare `int x = 10; int *p = &x;`. Say what `x`, `&x`, `p`, `*p` and `&p` mean, and show the value of `x` after `*p = 25;`.
+2. Write `void swap(int *a, int *b)` and call it from `main` with `x = 5` and `y = 10`. Trace the call on paper, and explain why a `swap(int a, int b)` would not change `x` and `y`.
+3. For `int a[5] = {10, 20, 30, 40, 50}; int *p = a;` write four ways to reach the value 30. Then write a function that takes a pointer and a size and returns the largest element, using pointer notation only.
+4. Read `n`, ask for `n` integers with `malloc`, check for `NULL`, print their sum and average, and `free` them. Then grow the row to `2n` rooms with `realloc`, and explain why the result is first stored in a temporary pointer. Name the three mistakes: leak, dangling pointer, double free.
+5. Define `struct Book` with an id, a title and a price. Read 3 books into an array of structures and print the costliest. Then explain, with `sizeof`, how a structure and a union with the same members differ in size, and when you would use a union.
+
+**Check your work:** run your program with two or three different inputs, including n = 1. Print the address and the value to see what a pointer really holds, and make sure every `malloc` has one `free`.
+
+### 📚 Go deeper
+
+| Class | Read (W3Schools) | Watch |
+|---|---|---|
+| Class 1 | [Memory Address](https://www.w3schools.com/c/c_memory_address.php) · [Pointers](https://www.w3schools.com/c/c_pointers.php) · [Pointers and Arrays](https://www.w3schools.com/c/c_pointers_arrays.php) | [NPTEL: Problem Solving through Programming in C](https://nptel.ac.in/courses/106105171) |
+| Class 2 | [Memory Management](https://www.w3schools.com/c/c_memory_management.php) · [Allocate](https://www.w3schools.com/c/c_memory_allocate.php) · [Reallocate](https://www.w3schools.com/c/c_memory_reallocate.php) · [Deallocate](https://www.w3schools.com/c/c_memory_deallocate.php) · [Structures](https://www.w3schools.com/c/c_structs.php) · [Structs and Pointers](https://www.w3schools.com/c/c_structs_pointers.php) · [Unions](https://www.w3schools.com/c/c_unions.php) | [NPTEL: Problem Solving through Programming in C](https://nptel.ac.in/courses/106105171) |
+
+</details>
 
 <a id="module-4"></a>
 <details open>
