@@ -1,1 +1,6 @@
-https://claude.ai/artifact/JpVZLysLN9J8v7sCZv4V6V#slide-3dd33bdac6c2
+
+https://claude.ai/artifact/DLfiynojsb6FQrNJVqx5Cv#slide-c5b70a54fbbd
+
+
+
+https://claude.ai/artifact/CedBLspRoV2UogwAGM631q#slide-5cef4d02586f
