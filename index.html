@@ -111,8 +111,8 @@
     <button class="mtab" role="tab" aria-selected="false" aria-controls="module-1" id="tab-module-1"><span class="badge">M1</span><span class="txt">Fundamentals<small>Module 1</small></span></button>
     <button class="mtab" role="tab" aria-selected="false" aria-controls="module-2" id="tab-module-2"><span class="badge">M2</span><span class="txt">Control statements<small>Module 2</small></span></button>
     <button class="mtab" role="tab" aria-selected="false" aria-controls="module-3" id="tab-module-3"><span class="badge">M3</span><span class="txt">Functions and recursion<small>Module 3</small></span></button>
-    <button class="mtab" role="tab" aria-selected="true" aria-controls="module-4" id="tab-module-4"><span class="badge">M4</span><span class="txt">Arrays and strings<small>Module 4</small></span></button>
-    <button class="mtab later" role="tab" aria-selected="false" aria-controls="more" id="tab-more"><span class="badge">5–6</span><span class="txt">Coming next<small>Modules 5 and 6</small></span></button>
+    <button class="mtab" role="tab" aria-selected="false" aria-controls="module-4" id="tab-module-4"><span class="badge">M4</span><span class="txt">Arrays and strings<small>Module 4</small></span></button>
+    <button class="mtab" role="tab" aria-selected="true" aria-controls="module-5" id="tab-module-5"><span class="badge">M5</span><span class="txt">Pointers and structures<small>Module 5</small></span></button>
   </nav>
 
   <!-- MODULE 1 -->
@@ -202,15 +202,19 @@
     <p style="font-size:15.5px;color:var(--muted)"><b style="color:var(--ink)">Check your work:</b> run your program with two or three different inputs, including an empty or one-element case. For arrays, draw the boxes and the index numbers on paper first.</p>
   </section>
 
-  <div class="panel" id="more" role="tabpanel" aria-labelledby="tab-more">
-  <h2>Coming next</h2>
-  <ul class="later">
-    <li><b>Module 5</b><br>Pointers, Dynamic Memory and Structures</li>
-    <li><b>Module 6</b><br>Files in C</li>
-  </ul>
+  <!-- MODULE 5 -->
+  <section class="module panel" id="module-5" role="tabpanel" aria-labelledby="tab-module-5">
+    <div class="module-head"><span class="num">M5</span><h2>Pointers, Dynamic Memory and Structures</h2></div>
+    <h3>Start here</h3>
+    <div class="start"><a class="tile" href="https://github.com/sachugowda/CSE-1003-FoCP/blob/main/Module-5/class1/FoCP%20Module%205%20%C2%B7%20Class%201%20%E2%80%94%20Pointers%20the%20room%20number.pdf" target="_blank" rel="noopener"><span class="kind">Slides</span><strong>Class 1: Pointers, the room number</strong><span class="desc">Addresses, the &amp; and * operators, pointers and NULL, pass by address, pointers and arrays, and the bug of returning a local address</span><span class="go">Open slides ↗</span></a><a class="tile" href="https://github.com/sachugowda/CSE-1003-FoCP/blob/main/Module-5/class2/FoCP%20Module%205%20%C2%B7%20Class%202%20%E2%80%94%20Memory%20on%20demand%2C%20structures%20and%20unions.pdf" target="_blank" rel="noopener"><span class="kind">Slides</span><strong>Class 2: Memory on demand, structures and unions</strong><span class="desc">malloc, calloc, realloc and free, stack and heap, memory leak, dangling pointer and double free, structures, arrays of structures, unions</span><span class="go">Open slides ↗</span></a></div>
+    <div class="how"><b>How to study:</b> go through each class&#39;s slides, then run its programs. Draw the rooms and room numbers on paper before you write the code, and trace each program line by line, like in the slides. Before you run a program, predict its output. Pointer bugs compile without errors, so always check for <code>NULL</code>, and free what you ask for.</div>
+    <h3>Code and resources: class by class</h3>
+    <div><details class="topic"><summary><span class="n">1</span>Class 1: Pointers, the room number</summary><dl class="res"><dt>Code</dt><dd><a href="https://github.com/sachugowda/CSE-1003-FoCP/tree/main/Module-5/class1/code" target="_blank" rel="noopener">All code for this class</a> <span style="color:var(--muted)">(compile with <code>gcc -Wall file.c</code>, or paste into OnlineGDB)</span></dd><dt>Read</dt><dd><a href="https://www.w3schools.com/c/c_memory_address.php" target="_blank" rel="noopener">Memory Address</a> · <a href="https://www.w3schools.com/c/c_pointers.php" target="_blank" rel="noopener">Pointers</a> · <a href="https://www.w3schools.com/c/c_pointers_arrays.php" target="_blank" rel="noopener">Pointers and Arrays</a></dd><dt>Watch</dt><dd><a href="https://nptel.ac.in/courses/106105171" target="_blank" rel="noopener">NPTEL: Problem Solving through Programming in C</a></dd><dt>Try</dt><dd><a href="https://pythontutor.com/c.html" target="_blank" rel="noopener">Python Tutor for C</a> <span style="color:var(--muted)">(watch variables, addresses and pointer arrows step by step)</span></dd></dl></details><details class="topic"><summary><span class="n">2</span>Class 2: Memory on demand, structures and unions</summary><dl class="res"><dt>Code</dt><dd><a href="https://github.com/sachugowda/CSE-1003-FoCP/tree/main/Module-5/class2/code" target="_blank" rel="noopener">All code for this class</a> <span style="color:var(--muted)">(compile with <code>gcc -Wall file.c</code>, or paste into OnlineGDB)</span></dd><dt>Read</dt><dd><a href="https://www.w3schools.com/c/c_memory_management.php" target="_blank" rel="noopener">Memory Management</a> · <a href="https://www.w3schools.com/c/c_memory_allocate.php" target="_blank" rel="noopener">Allocate</a> · <a href="https://www.w3schools.com/c/c_memory_reallocate.php" target="_blank" rel="noopener">Reallocate</a> · <a href="https://www.w3schools.com/c/c_memory_deallocate.php" target="_blank" rel="noopener">Deallocate</a> · <a href="https://www.w3schools.com/c/c_structs.php" target="_blank" rel="noopener">Structures</a> · <a href="https://www.w3schools.com/c/c_structs_pointers.php" target="_blank" rel="noopener">Structs and Pointers</a> · <a href="https://www.w3schools.com/c/c_unions.php" target="_blank" rel="noopener">Unions</a></dd><dt>Watch</dt><dd><a href="https://nptel.ac.in/courses/106105171" target="_blank" rel="noopener">NPTEL: Problem Solving through Programming in C</a></dd><dt>Try</dt><dd><a href="https://pythontutor.com/c.html" target="_blank" rel="noopener">Python Tutor for C</a> <span style="color:var(--muted)">(watch the heap grow and shrink with malloc and free)</span></dd></dl></details></div>
+    <h3>Exam-style questions</h3>
+    <ol class="exam"><li>Declare <code>int x = 10; int *p = &amp;x;</code>. Say what <code>x</code>, <code>&amp;x</code>, <code>p</code>, <code>*p</code> and <code>&amp;p</code> mean, and show the value of <code>x</code> after <code>*p = 25;</code>.</li><li>Write <code>void swap(int *a, int *b)</code> and call it from <code>main</code> with <code>x = 5</code> and <code>y = 10</code>. Trace the call on paper, and explain why a <code>swap(int a, int b)</code> would not change <code>x</code> and <code>y</code>.</li><li>For <code>int a[5] = {10, 20, 30, 40, 50}; int *p = a;</code> write four ways to reach the value 30. Then write a function that takes a pointer and a size and returns the largest element, using pointer notation only.</li><li>Read <code>n</code>, ask for <code>n</code> integers with <code>malloc</code>, check for <code>NULL</code>, print their sum and average, and <code>free</code> them. Then grow the row to <code>2n</code> rooms with <code>realloc</code>, and explain why the result is first stored in a temporary pointer. Name the three mistakes: leak, dangling pointer, double free.</li><li>Define <code>struct Book</code> with an id, a title and a price. Read 3 books into an array of structures and print the costliest. Then explain, with <code>sizeof</code>, how a structure and a union with the same members differ in size, and when you would use a union.</li></ol>
+    <p style="font-size:15.5px;color:var(--muted)"><b style="color:var(--ink)">Check your work:</b> run your program with two or three different inputs, including n = 1. Print the address and the value to see what a pointer really holds, and make sure every <code>malloc</code> has one <code>free</code>.</p>
+  </section>
 
-
-  </div>
   <div style="border-top:2px solid var(--line);margin-top:44px">
   <h2>Full online courses (free)</h2>
   <div class="table-wrap"><table>
@@ -303,7 +307,7 @@
     }
     tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("aria-controls"), true); }); });
     var start = (location.hash || "").slice(1);
-    show(document.getElementById(start) && start !== "" ? start : "module-4", false);
+    show(document.getElementById(start) && start !== "" ? start : "module-5", false);
   })();
 </script>
 </body>
