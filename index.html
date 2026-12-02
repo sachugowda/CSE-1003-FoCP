@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
 <style>
   :root {
     --bench: #EEF1F4; --panel: #FFFFFF; --line: #D3DAE3; --ink: #14202E; --muted: #5A6778;
@@ -31,7 +32,7 @@
 
   .module { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 26px 24px; margin-top: 18px; }
   .module-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-  .module-head .num { font: 600 15px var(--mono); color: #fff; background: var(--ink); border-radius: 6px; padding: 2px 9px; }
+  .module-head .num { font: 600 15px var(--mono); color: var(--on-chip); background: var(--chip); border-radius: 6px; padding: 2px 9px; }
   .module-head h2 { margin: 0; font-size: 24px; }
 
   .start { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 18px; }
@@ -85,9 +86,9 @@
   .mtab .txt { display: flex; flex-direction: column; line-height: 1.2; }
   .mtab .txt small { font-weight: 400; font-size: 13px; color: var(--muted); }
   .mtab.later { border-style: dashed; }
-  .mtab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .mtab[aria-selected="true"] .badge { background: var(--signal); color: var(--ink); }
-  .mtab[aria-selected="true"] .txt small { color: #C9D2DD; }
+  .mtab[aria-selected="true"] { background: var(--chip); border-color: var(--chip); color: var(--on-chip); }
+  .mtab[aria-selected="true"] .badge { background: var(--signal); color: #14202E; }
+  .mtab[aria-selected="true"] .txt small { color: var(--on-chip-muted); }
   .mtab:focus-visible { outline: 3px solid var(--wire); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .mtab { transition: none; } }
   .panel[hidden] { display: none; }
@@ -95,6 +96,21 @@
   a:focus-visible, summary:focus-visible { outline: 3px solid var(--wire); outline-offset: 2px; border-radius: 4px; }
   @media (max-width: 560px) { .mtabs { display: grid; grid-template-columns: 1fr 1fr; } .mtab { padding: 6px 12px 6px 6px; gap: 8px; font-size: 14px; } .mtab .badge { width: 32px; height: 32px; flex: none; } .mtab .txt small { font-size: 12px; } h1 { font-size: 29px; } .module { padding: 20px 16px; } .res { grid-template-columns: 1fr; padding-left: 4px; } }
   @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
+
+  /* progress checklist */
+  .overall { margin: 14px 0 0; font-size: 15.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+  .overall b { color: var(--ink); }
+  .linkbtn, .toolbar button { font: 600 14px var(--sans); color: var(--wire); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .linkbtn:hover, .toolbar button:hover { border-color: var(--wire); }
+  .linkbtn:focus-visible, .toolbar button:focus-visible, .ex input:focus-visible { outline: 3px solid var(--wire); outline-offset: 2px; }
+  .bar { height: 8px; border-radius: 4px; background: var(--bench); border: 1px solid var(--line); overflow: hidden; margin: 6px 0 4px; max-width: 320px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .2s ease; }
+  .modprog { margin: 0; font-size: 15px; color: var(--muted); }
+  ol.exam li.ex { padding-left: 2px; }
+  .ex input { width: 18px; height: 18px; margin: 0 8px 0 0; vertical-align: -3px; accent-color: var(--good); cursor: pointer; }
+  .ex.done > span { color: var(--muted); }
+  .toolbar { display: flex; justify-content: flex-end; margin: 0 0 6px; }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
 </head>
 <body>
@@ -105,6 +121,7 @@
     <h1>Fundamentals of Computer Programming</h1>
     <p>Everything for this course in one place: slides, practice, a course assistant for your doubts, and extra resources for each module.</p>
     <p class="instructor"><b>Instructor:</b> Dr Sachin D N, Assistant Professor, Department of CSE, IIIT Bhopal · <a href="mailto:sachin.dn@iiitbhopal.ac.in">sachin.dn@iiitbhopal.ac.in</a></p>
+    <p class="overall" id="overall" hidden><span aria-live="polite"><b id="overall-count">0 of 0</b> exam-style questions solved</span><button type="button" class="linkbtn" id="reset-progress">Reset progress</button></p>
   </header>
 
   <nav class="mtabs" role="tablist" aria-label="Course modules">
@@ -312,10 +329,98 @@
         document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
       });
       if (push) { try { history.replaceState(null, "", "#" + id); } catch (e) {} }
+      try { localStorage.setItem("focp-last-module", id); } catch (e) {}
     }
     tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("aria-controls"), true); }); });
     var start = (location.hash || "").slice(1);
-    show(document.getElementById(start) && start !== "" ? start : "module-1", false);
+    var last = "";
+    try { last = localStorage.getItem("focp-last-module") || ""; } catch (e) {}
+    var pick = document.getElementById(start) && start !== "" ? start : (/^module-[1-5]$/.test(last) && document.getElementById(last) ? last : "module-1");
+    show(pick, false);
+  })();
+</script>
+
+<script>
+  /* Extras: exam-question checklist with progress, and Expand all / Collapse all.
+     Progress is saved in this browser only (localStorage). */
+  (function () {
+    var KEY = "focp-progress";
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+    var mods = Array.prototype.slice.call(document.querySelectorAll("section.module"));
+    var boxes = [];
+
+    mods.forEach(function (mod) {
+      var list = mod.querySelector("ol.exam");
+      if (list) {
+        var items = Array.prototype.slice.call(list.children);
+        var done = state[mod.id] || [];
+        items.forEach(function (li, i) {
+          var inner = document.createElement("span");
+          while (li.firstChild) inner.appendChild(li.firstChild);
+          var cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.setAttribute("aria-label", "Mark question " + (i + 1) + " as solved");
+          cb.checked = done.indexOf(i) !== -1;
+          li.className = "ex" + (cb.checked ? " done" : "");
+          li.appendChild(cb); li.appendChild(inner);
+          cb.addEventListener("change", function () {
+            var cur = (state[mod.id] || []).filter(function (n) { return n !== i; });
+            if (cb.checked) cur.push(i);
+            state[mod.id] = cur;
+            li.classList.toggle("done", cb.checked);
+            save(); render();
+          });
+          boxes.push({ mod: mod.id, i: i, cb: cb, li: li });
+        });
+        var wrap = document.createElement("div");
+        wrap.innerHTML = '<p class="modprog" aria-live="polite"></p><div class="bar" aria-hidden="true"><i></i></div>';
+        list.parentNode.insertBefore(wrap, list);
+        list.moduleProgress = wrap;
+        list.total = items.length;
+      }
+
+      var first = mod.querySelector("details.topic");
+      if (first) {
+        var tb = document.createElement("div");
+        tb.className = "toolbar";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "Expand all";
+        var group = Array.prototype.slice.call(first.parentNode.querySelectorAll("details.topic"));
+        btn.addEventListener("click", function () {
+          var open = group.every(function (d) { return d.open; });
+          group.forEach(function (d) { d.open = !open; });
+          btn.textContent = open ? "Expand all" : "Collapse all";
+        });
+        first.parentNode.insertBefore(tb, first);
+        tb.appendChild(btn);
+      }
+    });
+
+    function render() {
+      var total = 0, solved = 0;
+      mods.forEach(function (mod) {
+        var list = mod.querySelector("ol.exam");
+        if (!list) return;
+        var n = (state[mod.id] || []).length;
+        total += list.total; solved += n;
+        list.moduleProgress.querySelector(".modprog").textContent = n + " of " + list.total + " solved";
+        list.moduleProgress.querySelector(".bar i").style.width = (100 * n / list.total) + "%";
+      });
+      document.getElementById("overall-count").textContent = solved + " of " + total;
+      document.getElementById("overall").hidden = false;
+    }
+
+    document.getElementById("reset-progress").addEventListener("click", function () {
+      if (!window.confirm("Clear all your solved marks on this device?")) return;
+      state = {}; save();
+      boxes.forEach(function (b) { b.cb.checked = false; b.li.classList.remove("done"); });
+      render();
+    });
+    render();
   })();
 </script>
 </body>
