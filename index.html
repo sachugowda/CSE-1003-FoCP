@@ -108,11 +108,11 @@
   </header>
 
   <nav class="mtabs" role="tablist" aria-label="Course modules">
-    <button class="mtab" role="tab" aria-selected="false" aria-controls="module-1" id="tab-module-1"><span class="badge">M1</span><span class="txt">Fundamentals<small>Module 1</small></span></button>
+    <button class="mtab" role="tab" aria-selected="true" aria-controls="module-1" id="tab-module-1"><span class="badge">M1</span><span class="txt">Fundamentals<small>Module 1</small></span></button>
     <button class="mtab" role="tab" aria-selected="false" aria-controls="module-2" id="tab-module-2"><span class="badge">M2</span><span class="txt">Control statements<small>Module 2</small></span></button>
     <button class="mtab" role="tab" aria-selected="false" aria-controls="module-3" id="tab-module-3"><span class="badge">M3</span><span class="txt">Functions and recursion<small>Module 3</small></span></button>
     <button class="mtab" role="tab" aria-selected="false" aria-controls="module-4" id="tab-module-4"><span class="badge">M4</span><span class="txt">Arrays and strings<small>Module 4</small></span></button>
-    <button class="mtab" role="tab" aria-selected="true" aria-controls="module-5" id="tab-module-5"><span class="badge">M5</span><span class="txt">Pointers and structures<small>Module 5</small></span></button>
+    <button class="mtab" role="tab" aria-selected="false" aria-controls="module-5" id="tab-module-5"><span class="badge">M5</span><span class="txt">Pointers and structures<small>Module 5</small></span></button>
   </nav>
 
   <!-- MODULE 1 -->
@@ -216,6 +216,14 @@
   </section>
 
   <div style="border-top:2px solid var(--line);margin-top:44px">
+  <h2>Revision slides</h2>
+  <div class="start">
+    <a class="tile key" href="https://github.com/sachugowda/CSE-1003-FoCP/blob/main/Recap_1to5_moudle/FoCP%20Revision%20%C2%B7%20Modules%201%20to%205%20%C2%B7%20Predict%20and%20Reveal.pdf" target="_blank" rel="noopener">
+      <span class="kind">Revision slides</span><strong>Recap: Modules 1 to 5</strong><span class="desc">Predict and Reveal: the whole course in one revision deck</span><span class="go">Open recap slides ↗</span></a>
+  </div>
+  </div>
+
+  <div style="border-top:2px solid var(--line);margin-top:44px">
   <h2>Full online courses (free)</h2>
   <div class="table-wrap"><table>
     <tr><th>Course</th><th>Why take it</th></tr>
@@ -307,7 +315,7 @@
     }
     tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("aria-controls"), true); }); });
     var start = (location.hash || "").slice(1);
-    show(document.getElementById(start) && start !== "" ? start : "module-5", false);
+    show(document.getElementById(start) && start !== "" ? start : "module-1", false);
   })();
 </script>
 </body>
