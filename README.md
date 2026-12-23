@@ -19,7 +19,6 @@ Students can see their evaluated end-semester answer copies in **Room 201, MP-ST
 | CSE 1 | Wednesday, 23 December 2026 | 3:00 – 4:00 PM |
 | CSE 2 | Thursday, 24 December 2026 | 4:00 – 5:00 PM |
 
-Please come during your section's slot and bring your college ID card.
 
 **Jump to:** [📘 Module 1: Fundamentals](#module-1) · [📗 Module 2: Control statements](#module-2) · [📙 Module 3: Functions and recursion](#module-3) · [📕 Module 4: Arrays and strings](#module-4) · [📓 Module 5: Pointers and structures](#module-5) · [📚 Free courses](#free-courses)
 
