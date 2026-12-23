@@ -9,6 +9,18 @@ Course resources for B.Tech first-year students, IIIT Bhopal.
 🌐 **Course website:** <https://sachugowda.github.io/CSE-1003-FoCP/><br>
 Slides, practice, the course assistant and resources for every module in one place. Works best on phones.
 
+### 📝 End-Semester Answer Copy Viewing
+
+Students can see their evaluated end-semester answer copies in **Room 201, MP-STEP**, in the slot for their section:
+
+| Section | Date | Time |
+|---|---|---|
+| ECE 1 and ECE 2 | Tuesday, 22 December 2026 | 4:00 – 5:00 PM |
+| CSE 1 | Wednesday, 23 December 2026 | 3:00 – 4:00 PM |
+| CSE 2 | Thursday, 24 December 2026 | 4:00 – 5:00 PM |
+
+Please come during your section's slot and bring your college ID card.
+
 **Jump to:** [📘 Module 1: Fundamentals](#module-1) · [📗 Module 2: Control statements](#module-2) · [📙 Module 3: Functions and recursion](#module-3) · [📕 Module 4: Arrays and strings](#module-4) · [📓 Module 5: Pointers and structures](#module-5) · [📚 Free courses](#free-courses)
 
 ---
